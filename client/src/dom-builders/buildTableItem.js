@@ -3,7 +3,11 @@ export default (item) => {
 
     const quantityLabel = quantity > 5 ? 'Много' : 'Мало';
 
-    const quantityClass = quantity <= 3 ? 'low-stock' : '';
+    const quantityClass = quantity <= 0
+    ? 'out-of-stock'
+    : quantity <= 3
+        ? 'low-stock'
+        : '';
 
     const stockStatus = quantity <= 0
         ? 'Нет в наличии'
